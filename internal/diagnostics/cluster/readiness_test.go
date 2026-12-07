@@ -6,7 +6,7 @@ import (
 	"os/exec"
 	"testing"
 
-	"github.com/ayyYoSam/minikube-doctor/internal/model"
+	"github.com/ayyYoSam/minikube-doctor/pkg/model"
 )
 
 func TestReadinessCheckerIdentity(t *testing.T) {

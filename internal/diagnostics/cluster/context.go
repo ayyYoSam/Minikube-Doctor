@@ -9,7 +9,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/ayyYoSam/minikube-doctor/internal/model"
+	"github.com/ayyYoSam/minikube-doctor/pkg/model"
 )
 
 type contextCommandRunner func(context.Context, string, ...string) (string, error)

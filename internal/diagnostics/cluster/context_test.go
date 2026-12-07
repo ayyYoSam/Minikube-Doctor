@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/ayyYoSam/minikube-doctor/internal/model"
+	"github.com/ayyYoSam/minikube-doctor/pkg/model"
 )
 
 func TestContextCheckerIdentity(t *testing.T) {
