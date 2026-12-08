@@ -1,4 +1,3 @@
-
 # Binaries
 *.exe
 *.dll
@@ -44,7 +43,7 @@ Desktop.ini
 
 # Logs
 *.log
-logs/
+/logs/
 
 # Temporary files
 tmp/
