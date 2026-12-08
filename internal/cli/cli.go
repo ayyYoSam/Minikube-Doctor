@@ -16,9 +16,10 @@ import (
 const appName = "minikube-doctor"
 
 var (
-	ErrNilApp     = errors.New("cli app cannot be nil")
-	ErrNilRunner  = errors.New("diagnostic runner cannot be nil")
-	ErrNilContext = errors.New("context cannot be nil")
+	ErrNilApp               = errors.New("cli app cannot be nil")
+	ErrNilRunner            = errors.New("diagnostic runner cannot be nil")
+	ErrNilContext           = errors.New("context cannot be nil")
+	ErrNewTerminalRequested = errors.New("new terminal requested")
 )
 
 type Runner interface {
@@ -61,6 +62,7 @@ func (a *App) Run(
 	jsonOutput := flags.Bool("json", false, "Output diagnostics as JSON")
 	noColor := flags.Bool("no-color", false, "Disable terminal colors")
 	showVersion := flags.Bool("version", false, "Show version")
+	newTerminal := flags.Bool("new-terminal", false, "Open diagnostics in a new terminal window")
 
 	flags.Usage = func() {
 		fmt.Fprintf(stderr, "%s - Minikube diagnostic tool\n\n", appName)
@@ -70,6 +72,10 @@ func (a *App) Run(
 	}
 
 	if err := flags.Parse(args); err != nil {
+		if errors.Is(err, flag.ErrHelp) {
+			return nil
+		}
+
 		return err
 	}
 
@@ -85,6 +91,10 @@ func (a *App) Run(
 
 		_, err := fmt.Fprintf(stdout, "%s %s\n", appName, version)
 		return err
+	}
+
+	if *newTerminal {
+		return ErrNewTerminalRequested
 	}
 
 	if a.runner == nil {
