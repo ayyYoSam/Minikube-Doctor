@@ -23,7 +23,19 @@ It collects diagnostic information, identifies potential issues, and provides ac
 - [Diagnostic Components](#diagnostic-components)
 - [Reports](#reports)
 - [Development](#development)
+  - [Requirements](#requirements)
+  - [Available-commands](#available-commands)
+  - [Docker](#docker)
+  - [Testing](#testing)
+- [Minikube-GitHub-Codespace](#minikube-github-codespace)
 - [Contributing](#contributing)
+- [Minikube-Documentation](#minikube-documentation)
+- [Governance](#governance)
+- [Community](#community)
+- [Security-Policy](#security-policy)
+    - [Security-Announcements](#security-announcements)
+    - [Reporting-a-Vulnerability](#reporting-a-vulnerability)
+    - [Supported-Versions](#supported-versions)
 - [License](#license)
 
 ## Features
@@ -119,23 +131,122 @@ Each diagnostic may include evidence and remediation guidance to help investigat
 
 ## Development
 
-Run the test suite:
+### Requirements
+
+- Go (version specified in `go.mod`)
+- Git
+- GNU Make
+- [golangci-lint](https://golangci-lint.run/) (for linting)
+
+### Available commands
+
+The project includes a Makefile with common development tasks:
+
+| Command | Description |
+|---|---|
+| `make build` | Build the executable |
+| `make run` | Run Minikube Doctor |
+| `make test` | Run the test suite |
+| `make test-race` | Run tests with the race detector |
+| `make test-coverage` | Generate test coverage report |
+| `make lint` | Run static analysis |
+| `make fmt` | Format Go source files |
+| `make vet` | Run `go vet` |
+| `make tidy` | Clean up Go dependencies |
+| `make clean` | Remove build artifacts |
+
+### Docker
+
+Build the Docker image:
+
+```bash
+docker build -t minikube-doctor .
+```
+
+Run the container:
+
+```bash
+docker run --rm minikube-doctor
+```
+
+Note: Running inside a container may limit access to host-level resources, virtualization drivers, and Kubernetes configuration. Some diagnostics may require additional host access or configuration.
+
+### Testing
+
+Run the complete test suite:
 
 ```bash
 go test ./...
 ```
 
-Build the project:
+Run tests with the race detector:
 
 ```bash
-go build ./cmd/mkdoctor
+go test -race ./...
 ```
+
+## Minikube GitHub Codespace
+
+You can run minikube in a GitHub Codespace by clicking here:
+[![Open in GitHub Codespaces](https://img.shields.io/badge/Open%20in-GitHub%20Codespaces-blue?logo=github)](https://codespaces.new/kubernetes/minikube?quickstart=1)
+
+This will launch a Github Codespace. You can then run `minikube start` and `minikube dashboard` - You can then open Minikube Dashboard by clicking the link displayed in the terminal.  
+
+You can also run Minikube in a Dev Container locally using your favorite IDE, for more information see Dev Containers <https://code.visualstudio.com/docs/devcontainers/containers>
 
 ## Contributing
 
 Contributions, bug reports, and suggestions are welcome.
 
-Please open an issue to discuss significant changes before submitting a pull request.
+This document has moved to <https://minikube.sigs.k8s.io/docs/contrib/>
+
+## Minikube Documentation
+
+See <https://minikube.sigs.k8s.io/docs/>
+
+## Governance
+
+Kubernetes project is governed by a framework of principles, values, policies and processes to help our community and constituents towards our shared goals.
+
+The [Kubernetes Community](https://github.com/kubernetes/community/blob/master/governance.md) is the launching point for learning about how we organize ourselves.
+
+The [Kubernetes Steering community repo](https://github.com/kubernetes/steering) is used by the Kubernetes Steering Committee, which oversees governance of the Kubernetes project.
+
+## Community
+
+minikube is a Kubernetes [#sig-cluster-lifecycle](https://github.com/kubernetes/community/tree/master/sig-cluster-lifecycle)  project.
+
+* [**#minikube on Kubernetes Slack**](https://kubernetes.slack.com/messages/minikube) - Live chat with minikube developers!
+* [minikube-users mailing list](https://groups.google.com/g/minikube-users)
+* [minikube-dev mailing list](https://groups.google.com/g/minikube-dev)
+
+* [Contributing](https://minikube.sigs.k8s.io/docs/contrib/)
+* [Development Roadmap](https://minikube.sigs.k8s.io/docs/contrib/roadmap/)
+
+Join our community meetings:
+
+* [Bi-weekly office hours, Mondays @ 11am PST](https://tinyurl.com/minikube-oh)
+* [Triage Party](https://minikube.sigs.k8s.io/docs/contrib/triage/)
+
+## Security Policy
+
+### Security Announcements
+
+Join the [kubernetes-security-announce] group for security and vulnerability announcements.
+
+### Reporting a Vulnerability
+
+Instructions for reporting a vulnerability can be found on the
+[Kubernetes Security and Disclosure Information] page.
+
+### Supported Versions
+
+Information about supported Kubernetes versions can be found on the
+[Kubernetes version and version skew support policy] page on the Kubernetes website.
+
+[kubernetes-security-announce]: https://groups.google.com/forum/#!forum/kubernetes-security-announce
+[Kubernetes version and version skew support policy]: https://kubernetes.io/docs/setup/release/version-skew-policy/#supported-versions
+[Kubernetes Security and Disclosure Information]: https://kubernetes.io/docs/reference/issues-security/security/#report-a-vulnerability
 
 ## License
 
