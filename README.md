@@ -1,6 +1,5 @@
 # Minikube Doctor
 
-![Go Version](https://img.shields.io/github/go-mod/go-version/ayyYoSam/minikube-doctor)
 ![License](https://img.shields.io/github/license/ayyYoSam/minikube-doctor)
 [![Try minikube in the browser (needs github login)](https://img.shields.io/badge/Try%20minikube-in%20browser-%23326ce5?logo=kubernetes&logoColor=white)](https://codespaces.new/kubernetes/minikube?quickstart=1)
 
