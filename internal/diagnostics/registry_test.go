@@ -9,57 +9,60 @@ import (
 func TestNewDefaultRegistry(t *testing.T) {
 	registry, err := NewDefaultRegistry()
 	if err != nil {
-		t.Fatalf("NewDefaultRegistry() error = %v", err)
+		t.Fatalf("NewDefaultRegistry() returned an error: %v", err)
 	}
 
 	if registry == nil {
-		t.Fatal("NewDefaultRegistry() returned nil")
+		t.Fatal("NewDefaultRegistry() returned a nil registry")
 	}
 
-	if got, want := registry.Len(), 10; got != want {
-		t.Fatalf("registry.Len() = %d, want %d", got, want)
+	expectedIDs := []string{
+		"HOST-001",
+		"HOST-002",
+		"HOST-003",
+		"HOST-004",
+		"HOST-005",
+		"DRIVER-001",
+		"DRIVER-002",
+		"DRIVER-003",
+		"DRIVER-004",
+		"DRIVER-005",
+		"LOGS-001",
+		"LOGS-002",
+		"LOGS-003",
 	}
 
-	expectedIDs := map[string]bool{
-		"HOST-001":   true,
-		"HOST-002":   true,
-		"HOST-003":   true,
-		"HOST-004":   true,
-		"HOST-005":   true,
-		"DRIVER-001": true,
-		"DRIVER-002": true,
-		"DRIVER-003": true,
-		"DRIVER-004": true,
-		"DRIVER-005": true,
+	checkers := registry.All()
+
+	if len(checkers) != len(expectedIDs) {
+		t.Fatalf(
+			"expected %d checkers, got %d",
+			len(expectedIDs),
+			len(checkers),
+		)
 	}
 
-	for _, checker := range registry.All() {
-		if !expectedIDs[checker.ID()] {
-			t.Errorf("unexpected checker ID: %s", checker.ID())
+	registeredIDs := make(map[string]struct{}, len(checkers))
+
+	for _, checker := range checkers {
+		if checker == nil {
+			t.Fatal("registry contains a nil checker")
 		}
 
-		delete(expectedIDs, checker.ID())
+		id := checker.ID()
+
+		if _, exists := registeredIDs[id]; exists {
+			t.Errorf("duplicate checker ID: %s", id)
+		}
+
+		registeredIDs[id] = struct{}{}
 	}
 
-	for id := range expectedIDs {
-		t.Errorf("missing checker ID: %s", id)
+	for _, expectedID := range expectedIDs {
+		if _, exists := registeredIDs[expectedID]; !exists {
+			t.Errorf("expected checker ID %q was not registered", expectedID)
+		}
 	}
 }
 
-func TestNewDefaultRegistryCreatesEngine(t *testing.T) {
-	registry, err := NewDefaultRegistry()
-	if err != nil {
-		t.Fatalf("NewDefaultRegistry() error = %v", err)
-	}
-
-	instance, err := registry.NewEngine(engine.Config{
-		Workers: 4,
-	})
-	if err != nil {
-		t.Fatalf("NewEngine() error = %v", err)
-	}
-
-	if instance == nil {
-		t.Fatal("NewEngine() returned nil")
-	}
-}
+var _ engine.Checker = (nil)

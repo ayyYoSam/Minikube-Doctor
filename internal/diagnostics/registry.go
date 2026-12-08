@@ -3,6 +3,7 @@ package diagnostics
 import (
 	"github.com/ayyYoSam/minikube-doctor/internal/diagnostics/driver"
 	"github.com/ayyYoSam/minikube-doctor/internal/diagnostics/host"
+	logdiagnostics "github.com/ayyYoSam/minikube-doctor/internal/diagnostics/logs"
 	"github.com/ayyYoSam/minikube-doctor/internal/engine"
 )
 
@@ -24,6 +25,11 @@ func NewDefaultRegistry() (*engine.Registry, error) {
 		driver.NewPodmanChecker(),
 		driver.NewKVMChecker(),
 		driver.NewHyperVChecker(),
+
+		// Logs diagnostics
+		logdiagnostics.NewAuditChecker(),
+		logdiagnostics.NewIntegrityChecker(),
+		logdiagnostics.NewPostmortemChecker(),
 	}
 
 	if err := registry.RegisterAll(checkers...); err != nil {
