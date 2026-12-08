@@ -2,6 +2,18 @@
 
 All notable changes to Minikube Doctor are documented in this file.
 
+## [0.1.1] - 2026-12-08
+
+### Added
+- Added a Makefile with build, test, lint, formatting, and development targets.
+- Added Docker support with a multi-stage Dockerfile.
+- Added a `.dockerignore` to reduce the Docker build context.
+- Added a GolangCI-Lint configuration for static analysis and code quality.
+- Added a Jenkins pipeline for automated validation and builds.
+- Added a GitHub Actions workflow for automated GitHub Releases.
+- Added a cross-platform release script with binary builds and SHA-256 checksums.
+- Added project development and release automation.
+
 ## [0.1.0] - 2026-12-07
 
 ### Added
